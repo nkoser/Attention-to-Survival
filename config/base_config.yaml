@@ -1,0 +1,124 @@
+root_dir: "./"
+data_dir: "data/radiographs"
+dataset_file: "data/dataset_dataframe_train_val_stratified.csv"
+task: "dctm"
+
+device_nr: 0
+impute:
+
+trainer:
+  image_only: false
+  text_only: false
+  fusion: true
+  text_dctm: false
+  epochs: 500
+  grad_clip: 1
+  time_horizon: 3650
+  batch_size: 169
+  val_check_interval: 1.0
+  early_stopping_patience: 2000
+
+data:
+  drop_duplicates: false
+  image_size: 224
+  side: "both"
+  new_aug: false
+  drop_nan_columns:
+  cache_rate: 1.0
+  continuous: ["AGE", "BMI"]
+  categorical:
+    DRINK3: 2
+    SMOKE: 2
+    STEVER: 2
+    RA: 2
+    PARENTHIP: 2
+    FRACTURE: 2
+
+  affine:
+    rotate_range: 15
+    translate: 0.05
+    scale: 0
+    prob: 0.5
+  noise:
+    mean: 0.0
+    std: 0.4
+    prob: 0.5
+  gaussian_smooth:
+    sigma_x: [0.7, 1.5]
+    sigma_y: [0.7, 1.5]
+    prob: 0.3
+  adjust_contrast:
+    gamma: [0.9, 1.1]
+    prob: 0.0
+  zoom:
+    min: 1.0
+    max: 1.2
+    prob: 0.5
+  gibbs_noise:
+    prob: 0.0
+  dropout:
+    prob: 0.0
+    holes: 5
+    size: 16
+  spatial_crop:
+    use: false
+    size: 224
+  mean: [0.48145466, 0.4578275, 0.40821073]
+  std: [0.26862954, 0.26130258, 0.27577711]
+
+optim:
+  lr: 0.00000072
+  weight_decay: 0.01
+  optimizer: "adamw"
+  lr_scheduler:
+    type: "plateau"
+    patience: 5
+    mode: "min"
+
+wandb:
+  upload_best_model: false
+
+model:
+  deep_surv: true
+  name: "ATSF"
+  weights: "vit_base_patch16_224"
+
+  clinical_spect:
+    d_model: 512
+    d_name: 32
+    d_value: 480
+
+  dctm:
+    dctm: "general_shift"
+    F: 512
+    B: 14
+    family: "logistic"
+
+  fusion:
+    num_cross_attention_layers: 3
+    n_vis: 64
+    n_heads: 8
+    d_model: 512
+
+  image_encoder:
+    requires_grad: true
+    image_only: true
+
+  text_encoder:
+    requires_grad: false
+    text_only: false
+    params:
+      d_model: 512
+      nhead: 8
+      dim_feedforward: 2048
+      dropout: 0.1
+      num_layers: 8
+
+  dl_baseline:
+    use_embeddings: false
+    cat_emb_dim: 8
+    use_cont_projection: false
+    cont_proj_dim: 4
+
+  projection_layer:
+    requires_grad: false

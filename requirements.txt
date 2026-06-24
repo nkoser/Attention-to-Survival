@@ -1,0 +1,15 @@
+einops
+lifelines
+matplotlib
+monai
+numpy
+pandas
+Pillow
+PyYAML
+scikit-learn
+scipy
+timm
+torch
+torchvision
+tqdm
+wandb

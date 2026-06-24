@@ -1,0 +1,13 @@
+ID,Path,Side,use,V1HIPF,V1HIPI,AGE,BMI,DRINK3,SMOKE,STEVER,RA,PARENTHIP,FRACTURE,V2FND,V1HIPW,V1HIPWO,V1AGE,V1WGHT,V1HTCM25,V1DRINK,V1SMOKE,V1HIP50_y,V1PFX
+1001,pseudo_images/p001_left.png,left,train,3650,0,68,24.8,0,0,0,0,0,0,0.82,3.1,2.4,68,64.0,160.6,0,0,0,0
+1001,pseudo_images/p001_right.png,right,train,3650,0,68,24.8,0,0,0,0,0,0,0.82,3.1,2.4,68,64.0,160.6,0,0,0,0
+1002,pseudo_images/p002_left.png,left,train,1460,1,74,28.2,0,1,0,0,1,1,0.64,8.8,6.2,74,75.1,163.1,0,1,1,1
+1002,pseudo_images/p002_right.png,right,train,1460,1,74,28.2,0,1,0,0,1,1,0.64,8.8,6.2,74,75.1,163.1,0,1,1,1
+1003,pseudo_images/p003_left.png,left,train,5120,0,71,22.5,1,0,0,0,0,0,0.91,2.7,1.9,71,58.3,161.0,1,0,0,0
+1003,pseudo_images/p003_right.png,right,train,5120,0,71,22.5,1,0,0,0,0,0,0.91,2.7,1.9,71,58.3,161.0,1,0,0,0
+1004,pseudo_images/p004_left.png,left,train,2840,0,79,31.0,0,2,1,0,0,1,0.58,11.4,7.5,79,81.2,161.9,0,2,0,1
+1004,pseudo_images/p004_right.png,right,train,2840,0,79,31.0,0,2,1,0,0,1,0.58,11.4,7.5,79,81.2,161.9,0,2,0,1
+1005,pseudo_images/p005_left.png,left,val,2220,1,83,20.7,0,0,0,1,0,1,0.49,16.9,10.8,83,52.0,158.5,0,0,0,1
+1005,pseudo_images/p005_right.png,right,val,2220,1,83,20.7,0,0,0,1,0,1,0.49,16.9,10.8,83,52.0,158.5,0,0,0,1
+1006,pseudo_images/p006_left.png,left,val,4380,0,66,26.3,1,1,0,0,0,0,0.77,4.2,3.0,66,70.4,163.6,1,1,0,0
+1006,pseudo_images/p006_right.png,right,val,4380,0,66,26.3,1,1,0,0,0,0,0.77,4.2,3.0,66,70.4,163.6,1,1,0,0

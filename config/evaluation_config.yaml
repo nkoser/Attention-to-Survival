@@ -1,0 +1,84 @@
+root_dir: "./"
+data_dir: "data/radiographs"
+test_dataset_file: "data/test_dataset_merged_stratified.csv"
+train_dataset_file: "data/dataset_dataframe_train_val_stratified.csv"
+task: "dctm"
+
+horizons: [1825, 3650]
+device_nr: 0
+impute: mean
+attn_mask: false
+
+trainer:
+  image_only: false
+  text_only: false
+  fusion: true
+  dlbaseline: false
+
+data:
+  image_size: 224
+  side: "both"
+  drop_nan_columns:
+  cache_rate: 0.0
+  continuous: ["AGE", "BMI"]
+  categorical:
+    DRINK3: 2
+    SMOKE: 2
+    STEVER: 2
+    RA: 2
+    PARENTHIP: 2
+    FRACTURE: 2
+  spatial_crop:
+    use: false
+    size: 224
+  mean: [0.48145466, 0.4578275, 0.40821073]
+  std: [0.26862954, 0.26130258, 0.27577711]
+
+wandb:
+  upload_best_model: false
+
+model:
+  deep_surv: true
+  name: "ATSF"
+  weights: "vit_base_patch16_224"
+  checkpoint_path: "runs/atsf/best_cindex.pt"
+
+  clinical_spect:
+    d_model: 512
+    d_name: 32
+    d_value: 480
+
+  dctm:
+    dctm: "general_shift"
+    F: 512
+    B: 14
+    family: "logistic"
+
+  fusion:
+    num_cross_attention_layers: 3
+    n_vis: 64
+    n_heads: 8
+    d_model: 512
+
+  image_encoder:
+    requires_grad: true
+    image_only: true
+
+  text_encoder:
+    requires_grad: false
+    text_only: false
+    params:
+      d_model: 512
+      nhead: 8
+      dim_feedforward: 2048
+      dropout: 0.1
+      num_layers: 8
+
+  dl_baseline:
+    use_embeddings: false
+    cat_emb_dim: 8
+    use_cont_projection: false
+    cont_proj_dim: 4
+
+  projection_layer:
+    requires_grad: false

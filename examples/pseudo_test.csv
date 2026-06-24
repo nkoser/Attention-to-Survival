@@ -1,0 +1,9 @@
+ID,Path,Side,use,V1HIPF,V1HIPI,AGE,BMI,DRINK3,SMOKE,STEVER,RA,PARENTHIP,FRACTURE,V2FND,V1HIPW,V1HIPWO,V1AGE,V1WGHT,V1HTCM25,V1DRINK,V1SMOKE,V1HIP50_y,V1PFX
+2001,pseudo_images/t001_left.png,left,test,3650,0,70,25.1,0,0,0,0,0,0,0.86,3.5,2.6,70,66.2,162.5,0,0,0,0
+2001,pseudo_images/t001_right.png,right,test,3650,0,70,25.1,0,0,0,0,0,0,0.86,3.5,2.6,70,66.2,162.5,0,0,0,0
+2002,pseudo_images/t002_left.png,left,test,980,1,81,23.2,0,1,0,0,1,1,0.51,14.3,9.4,81,60.9,162.0,0,1,1,1
+2002,pseudo_images/t002_right.png,right,test,980,1,81,23.2,0,1,0,0,1,1,0.51,14.3,9.4,81,60.9,162.0,0,1,1,1
+2003,pseudo_images/t003_left.png,left,test,6100,0,67,29.4,1,0,0,0,0,0,0.93,2.1,1.6,67,78.1,163.0,1,0,0,0
+2003,pseudo_images/t003_right.png,right,test,6100,0,67,29.4,1,0,0,0,0,0,0.93,2.1,1.6,67,78.1,163.0,1,0,0,0
+2004,pseudo_images/t004_left.png,left,test,3080,0,76,21.8,0,2,1,0,0,1,0.62,10.2,7.0,76,56.4,160.8,0,2,0,1
+2004,pseudo_images/t004_right.png,right,test,3080,0,76,21.8,0,2,1,0,0,1,0.62,10.2,7.0,76,56.4,160.8,0,2,0,1

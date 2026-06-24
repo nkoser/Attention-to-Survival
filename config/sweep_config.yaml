@@ -1,0 +1,59 @@
+method: 'bayes'
+metric:
+  name: 'val/loss'
+  goal: 'minimize'
+parameters:
+  #trainer.grad_clip:
+  #  values: [ 1 ]
+  #trainer.epochs:
+  #  values: [ 100 ]
+  #trainer.early_stopping_patience:
+  #  values: [ 30 ]
+  #trainer.batch_size:
+  #  values: [ 128,169 ]
+  optim.lr:
+    #max: 0.00005
+    #min: 0.0000005
+    max: 0.0000009
+    min: 0.0000001
+    distribution: 'uniform'
+  ###optim.weight_decay:
+  ###  values: [ 0, 0.01, 0.004 ]
+  data.affine.prob:
+    values: [ 0, 0.5, 0.3, 0.7 ]
+  data.noise.prob:
+    values: [ 0.3, 0.5, 0.0, 0.9 ]
+  data.zoom.prob:
+    values: [ 0.3, 0.5,0.0 ]
+  data.gaussian_smooth.prob:
+    values: [ 0.0,0.3, 0.5 ]
+  #data.adjust_contrast.prob:
+  #  values: [ 0.0,0.3, 0.5 ]
+  #data.dropout.prob:
+  #  values: [ 0.0,0.15, 0.3 ]
+  #
+  model.dctm.dctm:
+    values: [ 'general_shift' ]#'general_shift_scale' , 'general' ] #general_shift_scale
+  #model.dctm.family:
+  #  values: [ 'logistic' ]# ,'gompertz' ]
+  model.dctm.F:
+    values: [ 512 ]
+  model.dctm.B:
+    values: [ 10, 12, 14, 16 ]
+
+  model.fusion.num_cross_attention_layers:
+    values: [ 1, 3,6 ]
+  model.fusion.n_vis:
+    values: [ 16, 32, 48, 64 ]
+  model.fusion.n_heads:
+    values: [ 8,16 ]
+
+  #model.text_encoder.params.nhead:
+  #  values: [ 8,16,32 ]
+  #model.text_encoder.params.dim_feedforward:
+  #  values: [ 512,  1024,2048,4096 ]
+  #model.text_encoder.params.num_layers:
+  #  values: [ 4,8,12, 16 ]
+  #model.image_encoder.params.dropout:
+  #  values: [ 0.0,0.1,0.3 ]
+

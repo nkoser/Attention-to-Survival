@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data and outputs
+data/*
+!data/README.md
+runs/
+results/
+heatmaps/
+wandb/
+
+# Sensitive / heavy artifacts
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
+*.npy
+*.npz
+*.pkl
+*.pickle
+
+# Figures, reports, and media
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.gif
+*.svg
+*.pdf
+
+# Logs
+*.log
+*.out
+*.err
+
+# Synthetic templates that are safe to version
+!examples/
+!examples/*.csv
